@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Drag and Drop v3</title>
+    <style>
+        body { margin: 0; height: 100vh; overflow: hidden; background: #181818; color: #fff; font-family: monospace; }
+        #coords { position: fixed; top: 15px; left: 15px; font-size: 16px; background: rgba(0,0,0,0.6); padding: 8px 12px; border-radius: 6px; }
+        .shape { width: 120px; height: 120px; position: absolute; cursor: grab; user-select: none; }
+        #square { background-color: rgba(255, 50, 50, 0.6); top: 100px; left: 80px; }
+        #circle { background-color: rgba(50, 220, 100, 0.6); border-radius: 50%; top: 100px; left: 240px; }
+        #triangle { background-color: rgba(50, 130, 255, 0.6); clip-path: polygon(50% 0%, 0% 100%, 100% 100%); top: 100px; left: 400px; }
+    </style>
+</head>
+<body>
+    <div id="coords">X: 0, Y: 0</div>
+    <div id="square" class="shape"></div>
+    <div id="circle" class="shape"></div>
+    <div id="triangle" class="shape"></div>
+
+    <script>
+        let topZ = 1;
+        const coords = document.getElementById('coords');
+
+        document.querySelectorAll('.shape').forEach(el => {
+            let isDragging = false, offsetX = 0, offsetY = 0;
+
+            el.addEventListener('mousedown', e => {
+                isDragging = true;
+                el.style.zIndex = ++topZ;
+                offsetX = e.clientX - el.offsetLeft;
+                offsetY = e.clientY - el.offsetTop;
+                el.style.cursor = 'grabbing';
+            });
+
+            document.addEventListener('mousemove', e => {
+                if (!isDragging) return;
+                const x = e.clientX - offsetX;
+                const y = e.clientY - offsetY;
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+                coords.textContent = `X: ${x}, Y: ${y}`;
+            });
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+                el.style.cursor = 'grab';
+            });
+        });
+    </script>
+</body>
+</html>

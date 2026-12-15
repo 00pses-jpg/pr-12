@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Drag and Drop v4</title>
+    <style>
+        body { margin: 0; height: 100vh; overflow: hidden; background: #181818; color: #aaa; font-family: sans-serif; }
+        .hint { position: fixed; bottom: 15px; left: 15px; font-size: 14px; }
+        .shape { width: 120px; height: 120px; position: absolute; cursor: grab; user-select: none; }
+        #square { background-color: rgba(255, 50, 50, 0.65); top: 100px; left: 80px; }
+        #circle { background-color: rgba(50, 220, 100, 0.65); border-radius: 50%; top: 100px; left: 240px; }
+        #triangle { background-color: rgba(50, 130, 255, 0.65); clip-path: polygon(50% 0%, 0% 100%, 100% 100%); top: 100px; left: 400px; }
+    </style>
+</head>
+<body>
+    <div class="hint">Подвійний клік по фігурі змінює її колір</div>
+    <div id="square" class="shape"></div>
+    <div id="circle" class="shape"></div>
+    <div id="triangle" class="shape"></div>
+
+    <script>
+        let topZ = 1;
+
+        document.querySelectorAll('.shape').forEach(el => {
+            let isDragging = false, offsetX = 0, offsetY = 0;
+
+            el.addEventListener('dblclick', () => {
+                const r = Math.floor(Math.random() * 256);
+                const g = Math.floor(Math.random() * 256);
+                const b = Math.floor(Math.random() * 256);
+                el.style.backgroundColor = `rgba(${r}, ${g}, ${b}, 0.65)`;
+            });
+
+            el.addEventListener('mousedown', e => {
+                isDragging = true;
+                el.style.zIndex = ++topZ;
+                offsetX = e.clientX - el.offsetLeft;
+                offsetY = e.clientY - el.offsetTop;
+                el.style.cursor = 'grabbing';
+            });
+
+            document.addEventListener('mousemove', e => {
+                if (!isDragging) return;
+                const maxX = window.innerWidth - el.offsetWidth;
+                const maxY = window.innerHeight - el.offsetHeight;
+                const x = Math.max(0, Math.min(e.clientX - offsetX, maxX));
+                const y = Math.max(0, Math.min(e.clientY - offsetY, maxY));
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+            });
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+                el.style.cursor = 'grab';
+            });
+        });
+    </script>
+</body>
+</html>

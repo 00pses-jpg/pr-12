@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Drag and Drop v2</title>
+    <style>
+        body { margin: 0; height: 100vh; overflow: hidden; background: #f4f4f9; }
+        .shape {
+            width: 120px;
+            height: 120px;
+            position: absolute;
+            cursor: grab;
+            user-select: none;
+        }
+        /* Квадрат */
+        #square {
+            background-color: rgba(255, 0, 0, 0.5);
+            top: 80px; left: 80px;
+        }
+        /* Коло */
+        #circle {
+            background-color: rgba(0, 200, 83, 0.5);
+            border-radius: 50%;
+            top: 80px; left: 240px;
+        }
+        /* Трикутник */
+        #triangle {
+            background-color: rgba(41, 121, 255, 0.5);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            top: 80px; left: 400px;
+        }
+    </style>
+</head>
+<body>
+    <div id="square" class="shape"></div>
+    <div id="circle" class="shape"></div>
+    <div id="triangle" class="shape"></div>
+
+    <script>
+        document.querySelectorAll('.shape').forEach(el => {
+            let isDragging = false, offsetX = 0, offsetY = 0;
+
+            el.addEventListener('mousedown', e => {
+                isDragging = true;
+                offsetX = e.clientX - el.offsetLeft;
+                offsetY = e.clientY - el.offsetTop;
+                el.style.cursor = 'grabbing';
+            });
+
+            document.addEventListener('mousemove', e => {
+                if (!isDragging) return;
+                el.style.left = (e.clientX - offsetX) + 'px';
+                el.style.top = (e.clientY - offsetY) + 'px';
+            });
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+                el.style.cursor = 'grab';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Drag and Drop v1</title>
+    <style>
+        body { margin: 0; height: 100vh; overflow: hidden; background: #1e1e1e; }
+        .box {
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            cursor: grab;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: sans-serif;
+            font-weight: bold;
+        }
+        #obj1 { background: #e74c3c; top: 50px; left: 50px; }
+        #obj2 { background: #2ecc71; top: 50px; left: 200px; }
+        #obj3 { background: #3498db; top: 50px; left: 350px; }
+    </style>
+</head>
+<body>
+    <div id="obj1" class="box">1</div>
+    <div id="obj2" class="box">2</div>
+    <div id="obj3" class="box">3</div>
+
+    <script>
+        document.querySelectorAll('.box').forEach(el => {
+            let isDragging = false, offsetX = 0, offsetY = 0;
+
+            el.addEventListener('mousedown', e => {
+                isDragging = true;
+                offsetX = e.clientX - el.offsetLeft;
+                offsetY = e.clientY - el.offsetTop;
+                el.style.cursor = 'grabbing';
+            });
+
+            document.addEventListener('mousemove', e => {
+                if (!isDragging) return;
+                el.style.left = (e.clientX - offsetX) + 'px';
+                el.style.top = (e.clientY - offsetY) + 'px';
+            });
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+                el.style.cursor = 'grab';
+            });
+        });
+    </script>
+</body>
+</html>
